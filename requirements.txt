@@ -1,3 +1,5 @@
 qdrant-client
 requests
 pytest
+fastapi
+uvicorn
