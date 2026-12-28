@@ -8,7 +8,7 @@ from search import search_runbooks
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 CHAT_MODEL = "llama3.2:3b"
-MIN_SCORE = 0.45
+MIN_SCORE = 0.64
 
 
 def build_prompt(question, chunks):
@@ -80,6 +80,15 @@ def answer_question(question):
     answer_start = time.time()
     answer = ask_llama(prompt)
     answer_time = time.time() - answer_start
+
+    if answer.lower().startswith("i do not know"):
+        return {
+            "answer": "I do not know from the runbooks.",
+            "sources": [],
+            "search_time": search_time,
+            "answer_time": answer_time,
+            "total_time": time.time() - total_start,
+        }
 
     sources = []
     for index, chunk in enumerate(chunks, start=1):
